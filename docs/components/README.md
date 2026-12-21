@@ -8,6 +8,8 @@ de diseño de la plantilla.
 
 - [Button](button.md)
 - [ProductCard](product-card.md)
+- [Breadcrumbs](breadcrumbs.md)
+- [SearchForm](search-form.md)
 
 ## Convenciones
 

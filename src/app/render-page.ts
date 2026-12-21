@@ -1,18 +1,58 @@
+import { createBreadcrumbs } from '../components/breadcrumbs';
 import { createButton } from '../components/button';
+import { createSearchForm } from '../components/search-form';
 import { resolveMarket, validateConfig } from '../core/config';
-import { createTranslator } from '../core/i18n';
+import { createTranslator, type MessageKey } from '../core/i18n';
 import { SectionRegistry } from '../core/registry';
 import { renderHero } from '../sections/hero';
 import { renderProductGrid } from '../sections/product-grid';
 import { siteConfig } from '../site.config';
 import type { SiteConfig } from '../core/contracts';
+import { parseRoute, type Route } from './router';
 
-/** Composición de la página: el núcleo no cambia al añadir secciones. */
-export function renderPage(root: HTMLElement, config: SiteConfig = siteConfig): void {
+const THEME_KEY = 'pbe-theme';
+
+function readStoredTheme(): void {
+  try {
+    const stored = localStorage.getItem(THEME_KEY);
+    if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
+  } catch {
+    // Almacenamiento no disponible: se mantiene el tema del sistema.
+  }
+}
+
+function toggleTheme(): void {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try {
+    localStorage.setItem(THEME_KEY, next);
+  } catch {
+    // Persistencia opcional.
+  }
+}
+
+function createPlaceholder(route: Route, t: (key: MessageKey) => string): HTMLElement {
+  const section = document.createElement('section');
+  const heading = document.createElement('h1');
+  heading.textContent = route.name === 'catalog' ? t('catalog.title') : t('checkout.title');
+  const description = document.createElement('p');
+  description.textContent =
+    route.name === 'catalog' ? t('catalog.description') : t('checkout.description');
+  section.append(heading, description);
+  return section;
+}
+
+/** Composición de la página: el núcleo no cambia al añadir secciones o rutas. */
+export function renderPage(
+  root: HTMLElement,
+  config: SiteConfig = siteConfig,
+  route: Route = parseRoute(location.hash),
+): void {
   const safeConfig = validateConfig(config);
   const t = createTranslator(safeConfig.defaultLocale);
   const market = resolveMarket(safeConfig, null);
 
+  readStoredTheme();
   document.documentElement.lang = safeConfig.defaultLocale;
   document.documentElement.dir =
     safeConfig.locales.find((l) => l.code === safeConfig.defaultLocale)?.dir ?? 'ltr';
@@ -33,13 +73,21 @@ export function renderPage(root: HTMLElement, config: SiteConfig = siteConfig): 
   const skipLink = document.createElement('a');
   skipLink.className = 'skip-link';
   skipLink.href = '#contenido';
-  skipLink.textContent = t('nav.home');
+  skipLink.textContent = 'Saltar al contenido';
+  skipLink.addEventListener('click', (event) => {
+    event.preventDefault();
+    const main = root.querySelector<HTMLElement>('#contenido');
+    main?.focus();
+    main?.scrollIntoView({ block: 'start' });
+  });
 
   const header = document.createElement('header');
   header.className = 'site-header';
   const headerInner = document.createElement('div');
   headerInner.className = 'site-header__inner';
-  const brand = document.createElement('strong');
+  const brand = document.createElement('a');
+  brand.className = 'site-brand';
+  brand.href = '#/';
   brand.textContent = safeConfig.name;
   const tagline = document.createElement('span');
   tagline.className = 'visually-hidden';
@@ -48,22 +96,40 @@ export function renderPage(root: HTMLElement, config: SiteConfig = siteConfig): 
   const nav = document.createElement('nav');
   nav.setAttribute('aria-label', t('nav.catalog'));
   const navList = document.createElement('ul');
-  const navItem = document.createElement('li');
-  const navLink = document.createElement('a');
-  navLink.href = '#catalogo';
-  navLink.textContent = t('nav.catalog');
-  navItem.append(navLink);
-  navList.append(navItem);
+  const navLinks: Array<[string, string]> = [
+    ['#/', t('nav.home')],
+    ['#/catalogo', t('nav.catalog')],
+    ['#/checkout', t('nav.checkout')],
+  ];
+  for (const [href, label] of navLinks) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = href;
+    link.textContent = label;
+    item.append(link);
+    navList.append(item);
+  }
   nav.append(navList);
 
   const controls = document.createElement('div');
   controls.className = 'site-header__controls';
+  const search = createSearchForm({
+    label: t('nav.search.label'),
+    placeholder: t('nav.search.placeholder'),
+    submitLabel: t('nav.search.button'),
+    ...(route.name === 'catalog' ? { value: route.query } : {}),
+  });
   const themeToggle = createButton({
     label: t('nav.theme'),
     variant: 'secondary',
+    onClick: toggleTheme,
+  });
+
+  const cartButton = createButton({
+    label: t('nav.cart'),
+    variant: 'secondary',
     onClick: () => {
-      const current = document.documentElement.dataset.theme;
-      document.documentElement.dataset.theme = current === 'dark' ? 'light' : 'dark';
+      location.hash = '#/checkout';
     },
   });
 
@@ -77,26 +143,40 @@ export function renderPage(root: HTMLElement, config: SiteConfig = siteConfig): 
     localeSelect.append(option);
   }
   localeSelect.addEventListener('change', () => {
-    renderPage(root, { ...safeConfig, defaultLocale: localeSelect.value });
+    renderPage(root, { ...safeConfig, defaultLocale: localeSelect.value }, route);
   });
 
-  controls.append(themeToggle, localeSelect);
+  controls.append(search, cartButton, themeToggle, localeSelect);
   headerInner.append(brand, tagline, nav, controls);
   header.append(headerInner);
 
   const main = document.createElement('main');
   main.id = 'contenido';
   main.className = 'site-main page-main';
-  for (const section of safeConfig.sections) {
-    main.append(registry.render(section));
+  main.tabIndex = -1;
+  main.append(
+    createBreadcrumbs({
+      route,
+      homeLabel: t('breadcrumb.home'),
+      catalogLabel: t('breadcrumb.catalog'),
+      productLabel: t('product.detail'),
+      checkoutLabel: t('breadcrumb.checkout'),
+    }),
+  );
+
+  if (route.name === 'home') {
+    for (const section of safeConfig.sections) main.append(registry.render(section));
+  } else {
+    main.append(createPlaceholder(route, t));
   }
 
   const footer = document.createElement('footer');
   footer.className = 'site-footer';
   const footerInner = document.createElement('div');
   footerInner.className = 'site-footer__inner';
-  footerInner.textContent = '© 2026 · PaginaBasePara-e-Commerce';
+  footerInner.textContent = t('footer.rights');
   footer.append(footerInner);
 
   root.append(skipLink, header, main, footer);
+  document.title = `${safeConfig.name} · ${route.name === 'home' ? t('nav.home') : t(`nav.${route.name === 'product' ? 'catalog' : route.name}`)}`;
 }

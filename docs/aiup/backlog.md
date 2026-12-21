@@ -9,7 +9,7 @@ cada entrada sigue el formato de issue y se cerrará con su registro de iteraci�
 - **Objetivo:** navbar accesible, búsqueda (UI), breadcrumbs, footer informativo y toggle de tema.
 - **Criterios:** landmarks y navegación por teclado; toggle con estado persistido; sin violaciones axe; guías `navbar`, `breadcrumbs`, `menu`, `dark-mode-toggle`, `responsive-design`.
 - **Entregables:** componentes + tests + docs + actualización de `docs/aiup/`.
-- **Estado:** pendiente.
+- **Estado:** completada (iteración 2).
 
 ## I3 — Catálogo
 

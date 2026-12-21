@@ -14,7 +14,9 @@ export const renderHero: SectionRenderer = () => {
 
   const action = createButton({
     label: document.documentElement.dataset.heroAction ?? '',
-    onClick: () => document.querySelector('#catalogo')?.scrollIntoView({ block: 'start' }),
+    onClick: () => {
+      location.hash = '#/catalogo';
+    },
   });
 
   section.append(heading, description, action);
