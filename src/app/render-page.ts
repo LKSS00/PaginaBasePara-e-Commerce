@@ -71,7 +71,7 @@ export function renderPage(
 
   const registry = new SectionRegistry();
   registry.register('hero', renderHero);
-  registry.register('product-grid', renderProductGrid);
+  registry.register('product-grid', (props) => renderProductGrid(props, cart));
 
   root.innerHTML = '';
 

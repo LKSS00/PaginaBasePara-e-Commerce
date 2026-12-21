@@ -1,19 +1,14 @@
 import { createProductCard } from '../components/product-card';
 import { formatPrice, localized } from '../core/i18n';
-import type { SectionRenderer } from '../core/registry';
+import type { CartStore } from '../core/contracts';
 import { products } from '../content/products';
 import { siteConfig } from '../site.config';
-import { domainEvents } from '../core/event-bus';
-import { cart } from '../app/services';
 
-domainEvents.on('cart:item-added', ({ productId }) => {
-  document.dispatchEvent(
-    new CustomEvent('cart-changed', { detail: { productId, total: cart.total() } }),
-  );
-});
-
-/** Sección de catálogo de ejemplo: consume el catálogo mock por un contrato estable. */
-export const renderProductGrid: SectionRenderer = (props) => {
+/**
+ * Sección de catálogo de ejemplo: el carrito se inyecta desde la composición, de modo que
+ * la sección no depende de `app/` ni de instancias globales.
+ */
+export function renderProductGrid(props: Record<string, unknown>, cart: CartStore): HTMLElement {
   const section = document.createElement('section');
   section.id = 'catalogo';
   section.setAttribute('aria-labelledby', 'catalogo-titulo');
@@ -55,4 +50,4 @@ export const renderProductGrid: SectionRenderer = (props) => {
 
   section.append(headingWrapper, grid);
   return section;
-};
+}
