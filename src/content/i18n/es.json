@@ -23,6 +23,7 @@
   "product.description": "Descripción",
   "product.related": "Productos relacionados",
   "product.not-found": "No encontramos este producto.",
+  "dialog.close": "Cerrar",
   "product.back": "Volver al catálogo",
   "price.label": "Precio",
   "catalog.title": "Catálogo",

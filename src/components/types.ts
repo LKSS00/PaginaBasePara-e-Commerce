@@ -7,5 +7,8 @@ export interface ProductCardOptions {
   image: string;
   imageAlt: string;
   actionLabel: string;
+  /** Enlace opcional al detalle; se usa con el patrón de link estirado. */
+  detailHref?: string;
+  detailLabel?: string;
   onAdd?: () => void;
 }

@@ -4,9 +4,7 @@ import type { SectionRenderer } from '../core/registry';
 import { products } from '../content/products';
 import { siteConfig } from '../site.config';
 import { domainEvents } from '../core/event-bus';
-import { createCartStore } from '../core/cart';
-
-const cart = createCartStore();
+import { cart } from '../app/services';
 
 domainEvents.on('cart:item-added', ({ productId }) => {
   document.dispatchEvent(

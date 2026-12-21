@@ -21,7 +21,16 @@ export function createProductCard(options: ProductCardOptions): HTMLElement {
 
   const heading = document.createElement('h3');
   heading.className = 'product-card__header';
-  heading.textContent = options.title;
+  if (options.detailHref) {
+    const link = document.createElement('a');
+    link.className = 'product-card__link';
+    link.href = options.detailHref;
+    link.textContent = options.title;
+    link.setAttribute('aria-label', options.detailLabel ?? options.title);
+    heading.append(link);
+  } else {
+    heading.textContent = options.title;
+  }
 
   const description = document.createElement('p');
   description.className = 'product-card__content';

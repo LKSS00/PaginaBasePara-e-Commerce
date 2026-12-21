@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { catalogHref, parseRoute, productHref } from '../../src/app/router';
 import { createBreadcrumbs } from '../../src/components/breadcrumbs';
 import { createSearchForm } from '../../src/components/search-form';
@@ -69,6 +69,18 @@ describe('renderPage con rutas', () => {
     expect(root.querySelector('main h1')?.textContent).toBe('Finalizar compra');
     expect(root.querySelector('form[role="search"]')).not.toBeNull();
     await expectNoA11yViolations(root);
+  });
+
+  it('conecta la ruta de producto con la ficha correspondiente', async () => {
+    const root = document.createElement('div');
+    document.body.append(root);
+    renderPage(root, siteConfig, { name: 'product', id: 'mochila-urbana' });
+    await vi.waitFor(() => {
+      expect(root.querySelector('.product-page h1')?.textContent).toBe('Mochila urbana');
+    });
+    expect(root.querySelector('.breadcrumbs [aria-current="page"]')?.textContent).toBe(
+      'Mochila urbana',
+    );
   });
 
   it('persiste el tema al alternarlo', () => {

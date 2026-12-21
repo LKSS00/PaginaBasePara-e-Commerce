@@ -9,6 +9,9 @@ import { renderProductGrid } from '../sections/product-grid';
 import { siteConfig } from '../site.config';
 import type { SiteConfig } from '../core/contracts';
 import { parseRoute, type Route } from './router';
+import { createCatalogPage } from '../features/catalog/catalog-page';
+import { createProductPage } from '../features/product/product-page';
+import { cart, catalogProvider } from './services';
 
 const THEME_KEY = 'pbe-theme';
 
@@ -166,6 +169,29 @@ export function renderPage(
 
   if (route.name === 'home') {
     for (const section of safeConfig.sections) main.append(registry.render(section));
+  } else if (route.name === 'catalog') {
+    main.append(
+      createCatalogPage({
+        provider: catalogProvider,
+        query: route.query,
+        sort: route.sort,
+        locale: safeConfig.defaultLocale,
+        market,
+        t,
+        onAdd: (product) => cart.add(product),
+      }),
+    );
+  } else if (route.name === 'product') {
+    main.append(
+      createProductPage({
+        provider: catalogProvider,
+        id: route.id,
+        locale: safeConfig.defaultLocale,
+        market,
+        t,
+        onAdd: (product) => cart.add(product),
+      }),
+    );
   } else {
     main.append(createPlaceholder(route, t));
   }

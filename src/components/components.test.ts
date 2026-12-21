@@ -46,3 +46,18 @@ describe('createProductCard', () => {
     expect(card.querySelector('footer')?.textContent).toContain(baseProps.price);
   });
 });
+
+describe('ProductCard con detalle', () => {
+  it('usa un enlace estirado accesible en el título', async () => {
+    const card = createProductCard({
+      ...baseProps,
+      detailHref: '#/producto/mochila-urbana',
+      detailLabel: 'Ver detalle: Mochila urbana',
+    });
+    document.body.append(card);
+    const link = card.querySelector('.product-card__link')!;
+    expect(link.getAttribute('href')).toBe('#/producto/mochila-urbana');
+    expect(link.getAttribute('aria-label')).toContain('Ver detalle');
+    await expectNoA11yViolations(card);
+  });
+});
