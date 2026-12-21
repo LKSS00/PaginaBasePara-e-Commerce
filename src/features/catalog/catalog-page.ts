@@ -74,9 +74,7 @@ export function createCatalogPage(options: CatalogPageOptions): HTMLElement {
 
   section.append(heading, description, toolbar, status, grid);
 
-  setTimeout(() => {
-    status.textContent = t('catalog.loading');
-  }, 0);
+  status.textContent = t('catalog.loading');
 
   void provider.listProducts().then((products) => {
     const visible = filterProducts(products, query, sort);

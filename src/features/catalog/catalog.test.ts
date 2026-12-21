@@ -54,11 +54,13 @@ describe('createCatalogPage', () => {
     expect(grid.getAttribute('aria-busy')).toBe('true');
     expect(grid.getAttribute('aria-hidden')).toBe('true');
     expect(section.querySelector('.loading-status')?.getAttribute('role')).toBe('status');
+    expect(section.querySelector('.loading-status')?.textContent).toContain('Cargando');
 
     await vi.waitFor(() => {
       expect(grid.querySelectorAll('.product-grid__item')).toHaveLength(3);
       expect(grid.hasAttribute('aria-busy')).toBe(false);
     });
+    expect(section.querySelector('.loading-status')?.textContent).toBe('');
 
     expect(grid.querySelector('.product-card__link')?.getAttribute('href')).toBe(
       '#/producto/mochila-urbana',
