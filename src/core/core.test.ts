@@ -1,9 +1,10 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createCartStore } from './cart';
 import { createMockCatalogProvider } from './catalog';
 import { resolveMarket, validateConfig } from './config';
 import { domainEvents, EventBus } from './event-bus';
 import { createTranslator, formatPrice, localized } from './i18n';
+import { createMockPaymentProvider } from './payment';
 import { SectionRegistry } from './registry';
 import { siteConfig } from '../site.config';
 import type { Product } from './contracts';
@@ -16,6 +17,10 @@ const sample: Product = {
   image: './x.svg',
   imageAlt: { es: 'Imagen', en: 'Image' },
 };
+
+beforeEach(() => {
+  localStorage.clear();
+});
 
 describe('config', () => {
   it('valida la configuración y rechaza mercados por defecto inexistentes', () => {
@@ -53,16 +58,53 @@ describe('catálogo y carrito', () => {
     expect(await provider.getProduct('otro')).toBeUndefined();
   });
 
-  it('el carrito suma y emite eventos de dominio', () => {
-    const spy = vi.fn();
-    const unsubscribe = domainEvents.on('cart:item-added', spy);
+  it('el carrito suma, agrupa cantidades y emite eventos de dominio', () => {
+    const added = vi.fn();
+    const changed = vi.fn();
+    const unsubscribeAdded = domainEvents.on('cart:item-added', added);
+    const unsubscribeChanged = domainEvents.on('cart:changed', changed);
     const cart = createCartStore();
     cart.add(sample);
     cart.add(sample);
     expect(cart.items()).toHaveLength(2);
+    expect(cart.lines()).toEqual([{ product: sample, quantity: 2 }]);
     expect(cart.total()).toBe(3000);
-    expect(spy).toHaveBeenCalledTimes(2);
-    unsubscribe();
+    expect(added).toHaveBeenCalledTimes(2);
+    expect(changed).toHaveBeenCalledWith({ count: 2, total: 3000 });
+    unsubscribeAdded();
+    unsubscribeChanged();
+  });
+
+  it('el carrito persiste entre instancias y permite eliminar y vaciar', () => {
+    const first = createCartStore();
+    first.add(sample);
+    first.setQuantity('p1', 3);
+    expect(localStorage.getItem('pbe-cart')).toContain('"quantity":3');
+
+    const second = createCartStore();
+    expect(second.total()).toBe(4500);
+    second.remove('p1');
+    expect(second.lines()).toEqual([]);
+    second.add(sample);
+    second.clear();
+    expect(second.items()).toEqual([]);
+  });
+
+  it('notifica a los suscriptores y permite darse de baja', () => {
+    const cart = createCartStore();
+    const listener = vi.fn();
+    const off = cart.onChange(listener);
+    cart.add(sample);
+    expect(listener).toHaveBeenCalledOnce();
+    off();
+    cart.add(sample);
+    expect(listener).toHaveBeenCalledOnce();
+  });
+
+  it('el pago mock confirma importes válidos y rechaza importes vacíos', async () => {
+    const payments = createMockPaymentProvider();
+    expect((await payments.charge(1500, 'EUR')).ok).toBe(true);
+    expect((await payments.charge(0, 'EUR')).ok).toBe(false);
   });
 
   it('el event-bus permite darse de baja', () => {

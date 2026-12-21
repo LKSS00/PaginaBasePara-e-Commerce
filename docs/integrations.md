@@ -34,11 +34,23 @@ El selector de idioma de la cabecera vuelve a renderizar la página con el nuevo
 | ----------------- | ------------------------------------------------ | -------------------------- |
 | `CatalogProvider` | `createMockCatalogProvider` en `core/catalog.ts` | CMS o API REST/GraphQL     |
 | `CartStore`       | `createCartStore` en `core/cart.ts`              | Backend con persistencia   |
-| `PaymentProvider` | Sin implementar (Fase 2)                         | Stripe u otra pasarela     |
-| `Analytics`       | Sin implementar (Fase 2)                         | GA/Plausible vía event-bus |
+| `PaymentProvider` | `createMockPaymentProvider` en `core/payment.ts` | Stripe u otra pasarela     |
+| `Analytics`       | `createDomainAnalytics` en `core/analytics.ts`   | GA/Plausible vía event-bus |
 
-Procedimiento: crear un adaptador que cumpla la interfaz, instanciarlo en la capa de
-composición y añadir un test de contrato. La UI no debe importar el adaptador directamente.
+Procedimiento: implementar la interfaz, instanciar el adaptador en `src/app/services.ts` y
+añadir un test de contrato. La UI solo conoce los tipos de `core/contracts.ts`.
+
+### Analítica sin acoplamiento
+
+```ts
+import { attachAnalytics, createDomainAnalytics } from '../core/analytics';
+
+const analytics = createDomainAnalytics((event, payload) => myTracker.send(event, payload));
+const detach = attachAnalytics(analytics); // devuelve una función de baja
+```
+
+Las features publican eventos tipados (`cart:item-added`, `cart:changed`,
+`checkout:completed`); la analítica se suscribe sin importarlas.
 
 ## 5. Feature flags
 

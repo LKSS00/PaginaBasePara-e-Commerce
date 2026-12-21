@@ -1,19 +1,96 @@
 import { domainEvents } from './event-bus';
-import type { CartStore, Product } from './contracts';
+import type { CartLine, CartStore, Product } from './contracts';
 
-/** Carrito en memoria (persistencia en localStorage se añadirá como adaptador). */
+const STORAGE_KEY = 'pbe-cart';
+
+type StoredLine = { product: Product; quantity: number };
+
+function readStoredLines(): StoredLine[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (line): line is StoredLine =>
+        typeof line === 'object' &&
+        line !== null &&
+        'product' in line &&
+        'quantity' in line &&
+        typeof (line as StoredLine).quantity === 'number',
+    );
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Carrito persistente en localStorage con líneas agrupadas. Es un adaptador local que
+ * cumple `CartStore`; un backend puede sustituirlo sin tocar la UI.
+ */
 export function createCartStore(): CartStore {
-  const items: Product[] = [];
+  const lines: CartLine[] = readStoredLines();
+  const listeners = new Set<() => void>();
+
+  function count(): number {
+    return lines.reduce((sum, line) => sum + line.quantity, 0);
+  }
+
+  function total(): number {
+    return lines.reduce((sum, line) => sum + line.product.priceInMinorUnits * line.quantity, 0);
+  }
+
+  function persist(): void {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
+    } catch {
+      // Persistencia opcional (modo privado, cuota agotada...).
+    }
+  }
+
+  function notify(): void {
+    persist();
+    domainEvents.emit('cart:changed', { count: count(), total: total() });
+    for (const listener of listeners) listener();
+  }
+
   return {
     add(product) {
-      items.push(product);
+      const existing = lines.find((line) => line.product.id === product.id);
+      if (existing) existing.quantity += 1;
+      else lines.push({ product, quantity: 1 });
       domainEvents.emit('cart:item-added', { productId: product.id });
+      notify();
+    },
+    remove(productId) {
+      const index = lines.findIndex((line) => line.product.id === productId);
+      if (index >= 0) lines.splice(index, 1);
+      notify();
+    },
+    setQuantity(productId, quantity) {
+      const line = lines.find((item) => item.product.id === productId);
+      if (!line) return;
+      if (quantity <= 0) {
+        this.remove(productId);
+        return;
+      }
+      line.quantity = Math.floor(quantity);
+      notify();
+    },
+    clear() {
+      lines.length = 0;
+      notify();
     },
     items() {
-      return [...items];
+      return lines.flatMap((line) => Array.from({ length: line.quantity }, () => line.product));
     },
-    total() {
-      return items.reduce((sum, product) => sum + product.priceInMinorUnits, 0);
+    lines() {
+      return lines.map((line) => ({ ...line }));
+    },
+    total,
+    onChange(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
     },
   };
 }

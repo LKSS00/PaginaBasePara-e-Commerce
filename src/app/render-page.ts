@@ -11,7 +11,9 @@ import type { SiteConfig } from '../core/contracts';
 import { parseRoute, type Route } from './router';
 import { createCatalogPage } from '../features/catalog/catalog-page';
 import { createProductPage } from '../features/product/product-page';
-import { cart, catalogProvider } from './services';
+import { createCartUI } from '../features/cart/cart-drawer';
+import { createCheckoutPage } from '../features/checkout/checkout-page';
+import { cart, catalogProvider, paymentProvider } from './services';
 
 const THEME_KEY = 'pbe-theme';
 
@@ -128,13 +130,8 @@ export function renderPage(
     onClick: toggleTheme,
   });
 
-  const cartButton = createButton({
-    label: t('nav.cart'),
-    variant: 'secondary',
-    onClick: () => {
-      location.hash = '#/checkout';
-    },
-  });
+  const cartUI = createCartUI({ cart, market, locale: safeConfig.defaultLocale, t });
+  const cartButton = cartUI.button;
 
   const localeSelect = document.createElement('select');
   localeSelect.setAttribute('aria-label', 'Idioma / Language');
@@ -192,6 +189,16 @@ export function renderPage(
         onAdd: (product) => cart.add(product),
       }),
     );
+  } else if (route.name === 'checkout') {
+    main.append(
+      createCheckoutPage({
+        cart,
+        payments: paymentProvider,
+        market,
+        locale: safeConfig.defaultLocale,
+        t,
+      }),
+    );
   } else {
     main.append(createPlaceholder(route, t));
   }
@@ -203,6 +210,6 @@ export function renderPage(
   footerInner.textContent = t('footer.rights');
   footer.append(footerInner);
 
-  root.append(skipLink, header, main, footer);
+  root.append(skipLink, header, main, footer, cartUI.dialog);
   document.title = `${safeConfig.name} · ${route.name === 'home' ? t('nav.home') : t(`nav.${route.name === 'product' ? 'catalog' : route.name}`)}`;
 }

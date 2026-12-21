@@ -15,15 +15,17 @@ accesibilidad y rendimiento por defecto.
 ## Alcance actual (v0.1.0)
 
 - Portada compuesta por secciones registradas (`hero`, `product-grid`).
-- Catálogo de ejemplo con tarjetas accesibles y contenido multi-idioma.
+- Catálogo filtrable y ordenable con estados accesibles de carga y vacío.
+- Ficha de producto con galería, precio, relacionados y diálogo nativo.
+- Carrito persistente con cantidades y drawer accesible.
+- Checkout mock con autofill, validación nativa, eventos de dominio y confirmación.
 - Configuración central de mercados, idiomas, secciones y feature flags.
-- Gestor de eventos de dominio y carrito enMemory (sustituible por backend).
-- Cambio de tema claro/oscuro y selector de idioma funcional.
+- Contratos de catálogo, carrito, pagos y analítica con adaptadores de ejemplo.
+- Cambio de tema claro/oscuro persistente y selector de idioma funcional.
 - Pruebas unitarias, de componentes, de integración y end-to-end.
 - Documentación técnica formal y registro de decisiones (ADR).
 
-> El carrito es una demostración del contrato `CartStore`; checkout, pagos y CMS se
-> añadirán en iteraciones posteriores mediante adaptadores.
+> Los pagos son una simulación: no se envían ni almacenan datos bancarios reales.
 
 ## Requisitos
 
@@ -46,15 +48,16 @@ npm run build
 
 ```text
 src/
-  app/          composición de página (renderPage)
+  app/          composición de página, router y servicios compartidos
   components/   UI reutilizable y agnóstica del dominio
-  content/      textos e datos de ejemplo por idioma
-  core/         contratos, configuración, i18n, event-bus, catálogo y carrito
+  content/      textos y datos de ejemplo por idioma
+  core/         contratos, configuración, i18n, event-bus, adaptadores base
+  features/     catalog, product, cart y checkout
   sections/     bloques registrables que componen la portada
   styles/       tokens, base y componentes (capas CSS)
 tests/
   setup.ts      utilidad de accesibilidad con axe-core
-  unit/         integración de composición de página
+  unit/         integración de composición de página y shell
   e2e/          flujo crítico con Playwright
 docs/           arquitectura, pruebas, integraciones, i18n, ADRs, componentes y registro AIUP
 ```

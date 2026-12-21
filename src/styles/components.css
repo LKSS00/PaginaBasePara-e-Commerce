@@ -435,3 +435,133 @@
     align-items: start;
   }
 }
+
+@layer components {
+  .cart-dialog {
+    inline-size: min(92vw, 30rem);
+    margin-inline-start: auto;
+    margin-inline-end: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-md);
+  }
+
+  .cart-dialog::backdrop {
+    background: color-mix(in srgb, black 55%, transparent);
+  }
+
+  .cart-dialog__header,
+  .cart-dialog__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  .cart-dialog__header h2 {
+    margin: 0;
+  }
+
+  .cart-dialog__body {
+    margin-block: var(--space-md);
+  }
+
+  .cart-lines {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cart-lines li {
+    display: grid;
+    gap: var(--space-xs);
+    padding-block-end: var(--space-sm);
+    border-block-end: 1px solid var(--border);
+  }
+
+  .cart-line__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .cart-line__controls output {
+    min-inline-size: 1.5rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .checkout-layout {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .checkout-summary ul {
+    margin-block: var(--space-sm);
+    padding-inline-start: var(--space-lg);
+  }
+
+  .checkout-form {
+    display: grid;
+    gap: var(--space-md);
+    max-inline-size: 34rem;
+  }
+
+  .checkout-form h2 {
+    margin: 0;
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .field label {
+    font-weight: 600;
+  }
+
+  .field small {
+    color: var(--text-muted);
+  }
+
+  .field input {
+    font: inherit;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm);
+  }
+
+  .field-error {
+    display: none;
+    color: oklch(0.55 0.2 25);
+  }
+
+  .field input:user-invalid {
+    border-color: oklch(0.55 0.2 25);
+  }
+
+  .field input:user-invalid ~ .field-error {
+    display: block;
+  }
+
+  .checkout-status:not(.visually-hidden) {
+    color: oklch(0.55 0.2 25);
+    font-weight: 600;
+  }
+}
+
+@container (min-width: 52rem) {
+  .checkout-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}

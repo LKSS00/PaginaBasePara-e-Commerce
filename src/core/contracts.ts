@@ -19,6 +19,12 @@ export interface Product {
   imageAlt: Record<string, string>;
 }
 
+/** Línea del carrito con cantidad agregada. */
+export interface CartLine {
+  product: Product;
+  quantity: number;
+}
+
 /** Configuración de un mercado (país/moneda/región). */
 export interface Market {
   code: string;
@@ -63,8 +69,16 @@ export interface CatalogProvider {
 /** Contrato de carrito (sustituible por backend). */
 export interface CartStore {
   add(product: Product): void;
+  remove(productId: string): void;
+  setQuantity(productId: string, quantity: number): void;
+  clear(): void;
+  /** Productos expandidos por cantidad (compatibilidad con la API inicial). */
   items(): Product[];
+  /** Líneas agrupadas por producto. */
+  lines(): CartLine[];
   total(): number;
+  /** Suscripción a cambios de estado; devuelve una función de baja. */
+  onChange(listener: () => void): () => void;
 }
 
 /** Contrato de proveedor de pagos (mock por defecto). */
@@ -80,6 +94,7 @@ export interface Analytics {
 /** Eventos de dominio publicados en el event-bus. */
 export interface DomainEvents {
   'cart:item-added': { productId: string };
+  'cart:changed': { count: number; total: number };
   'checkout:completed': { total: number; currency: string };
 }
 
