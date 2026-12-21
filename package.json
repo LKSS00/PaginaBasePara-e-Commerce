@@ -1,0 +1,35 @@
+{
+  "name": "pagina-base-para-e-commerce",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plantilla base extensible para páginas de e-commerce, desarrollada con AIUP y Modern Web Guidance.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check \"{src,tests,docs}/**/*.{ts,md,css,json}\" \"*.{ts,js,json,md,html}\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.0.0",
+    "axe-core": "^4.14.1",
+    "eslint": "^10.17.0",
+    "happy-dom": "^21.0.4",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

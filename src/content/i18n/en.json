@@ -1,0 +1,13 @@
+{
+  "brand.tagline": "Your store, ready to grow",
+  "nav.home": "Home",
+  "nav.catalog": "Catalog",
+  "nav.theme": "Switch theme",
+  "hero.title": "A foundation ready for your next idea",
+  "hero.description": "Accessible components, market-based configuration and extensions without refactoring.",
+  "hero.action": "Browse the catalog",
+  "section.products.title": "Featured products",
+  "section.products.description": "Sample content to be replaced by your real catalog.",
+  "product.add": "Add to cart",
+  "price.label": "Price"
+}

@@ -1,0 +1,200 @@
+@layer components {
+  #app {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-block-size: 100dvh;
+  }
+
+  .site-header__inner,
+  .site-footer__inner,
+  .page-main {
+    inline-size: 100%;
+    max-inline-size: var(--content-max);
+    margin-inline: auto;
+    padding-inline: var(--space-md);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+    padding-block: var(--space-md);
+  }
+
+  .site-header nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .site-header__controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-inline-start: auto;
+  }
+
+  .site-header select {
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-xs);
+    font: inherit;
+  }
+
+  .site-footer {
+    border-block-start: 1px solid var(--border);
+  }
+
+  .site-footer__inner {
+    padding-block: var(--space-lg);
+    color: var(--text-muted);
+  }
+
+  .site-main {
+    padding-block: var(--space-xl);
+  }
+
+  .hero {
+    display: grid;
+    gap: var(--space-md);
+    max-inline-size: 46rem;
+    padding-block: var(--space-xl);
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+    letter-spacing: -0.02em;
+  }
+
+  .hero p {
+    color: var(--text-muted);
+    font-size: 1.125rem;
+  }
+
+  .section-heading {
+    margin-block-end: var(--space-lg);
+  }
+
+  .section-heading h2 {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  }
+
+  .section-heading p {
+    color: var(--text-muted);
+  }
+
+  /* Grid 2D con auto-fit: sin media queries para el número de columnas. */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-lg);
+  }
+
+  /* Cada slot es el contenedor de consulta; la card se adapta a su espacio real. */
+  .product-grid__item {
+    container: product-card / inline-size;
+    min-inline-size: 0;
+  }
+
+  .product-card {
+    display: grid;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  .product-card__media {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+  }
+
+  .product-card__header {
+    font-size: 1.25rem;
+  }
+
+  .product-card__content {
+    color: var(--text-muted);
+  }
+
+  .product-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  .product-card__price {
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+
+  /* Reglas basadas en el contenido: solo cards con imagen cambian a dos columnas. */
+  @container product-card (inline-size > 26rem) {
+    .product-card:has(> img) {
+      grid-template-columns: 12rem 1fr;
+      grid-template-areas:
+        'media header'
+        'media content'
+        'media footer';
+      align-items: start;
+    }
+
+    .product-card__media {
+      grid-area: media;
+    }
+
+    .product-card__header {
+      grid-area: header;
+    }
+
+    .product-card__content {
+      grid-area: content;
+    }
+
+    .product-card__footer {
+      grid-area: footer;
+    }
+  }
+
+  .ui-button {
+    font: inherit;
+    font-weight: 600;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    min-block-size: 2.75rem;
+  }
+
+  .ui-button:hover:not(:disabled) {
+    filter: brightness(1.05);
+  }
+
+  .ui-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .ui-button[data-variant='primary'] {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  .ui-button[data-variant='secondary'] {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+  }
+}

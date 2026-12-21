@@ -1,0 +1,52 @@
+/* Capas explícitas: reset < base < theme < components < utilities. */
+@layer reset, base, theme, components, utilities;
+
+@layer theme {
+  :root {
+    color-scheme: light dark;
+
+    /* Tier 1 —tokens literales (marca por defecto, neutral y sustituible). */
+    --color-blue-10: oklch(0.97 0.02 250);
+    --color-blue-50: oklch(0.85 0.1 250);
+    --color-blue-70: oklch(0.55 0.16 255);
+    --color-neutral-10: oklch(0.98 0 0);
+    --color-neutral-20: oklch(0.94 0 0);
+    --color-neutral-70: oklch(0.4 0 0);
+    --color-neutral-90: oklch(0.18 0 0);
+
+    /* Tier 2 — tokens semánticos; light-dark() sigue la preferencia del sistema. */
+    --surface: light-dark(var(--color-neutral-10), var(--color-neutral-90));
+    --surface-subtle: light-dark(var(--color-neutral-20), oklch(0.24 0 0));
+    --text: light-dark(var(--color-neutral-90), var(--color-neutral-10));
+    --text-muted: light-dark(var(--color-neutral-70), oklch(0.78 0 0));
+    --accent: light-dark(var(--color-blue-70), var(--color-blue-50));
+    --accent-contrast: light-dark(var(--color-neutral-10), var(--color-neutral-90));
+    --border: light-dark(oklch(0.86 0 0), oklch(0.35 0 0));
+
+    /* Tier 3 — tokens de UI. */
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --shadow-md: 0 6px 20px oklch(0 0 0 / 0.08);
+    --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --focus-ring: 2px solid var(--accent);
+    --content-max: 72rem;
+  }
+
+  /* Un tema de marca se define sobreescribiendo tokens, no componentes. */
+  [data-theme='brand'] {
+    --accent: oklch(0.62 0.2 145);
+  }
+
+  [data-theme='light'] {
+    color-scheme: light;
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+  }
+}

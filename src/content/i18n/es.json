@@ -1,0 +1,13 @@
+{
+  "brand.tagline": "Tu tienda, lista para crecer",
+  "nav.home": "Inicio",
+  "nav.catalog": "Catálogo",
+  "nav.theme": "Cambiar tema",
+  "hero.title": "Una base lista para tu próxima idea",
+  "hero.description": "Componentes accesibles, configuración por mercado y extensiones sin refactorizar.",
+  "hero.action": "Ver el catálogo",
+  "section.products.title": "Productos destacados",
+  "section.products.description": "Contenido de ejemplo que se sustituye por tu catálogo real.",
+  "product.add": "Añadir al carrito",
+  "price.label": "Precio"
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Cuaderno A5">
+  <rect width="640" height="480" fill="#dcfce7"/>
+  <rect x="180" y="80" width="280" height="340" rx="18" fill="#16a34a"/>
+  <rect x="205" y="105" width="230" height="290" rx="8" fill="#f8fafc"/>
+  <path d="M225 160 v230 M245 160 v230 M265 160 v230 M285 160 v230 M305 160 v230 M325 160 v230 M345 160 v230 M365 160 v230 M385 160 v230 M405 160 v230" stroke="#86efac" stroke-width="6"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Lámpara de escritorio">
+  <rect width="640" height="480" fill="#fef3c7"/>
+  <rect x="300" y="300" width="40" height="100" rx="8" fill="#92400e"/>
+  <rect x="240" y="390" width="160" height="24" rx="12" fill="#78350f"/>
+  <path d="M185 250 L455 250 L405 130 L235 130 Z" fill="#f59e0b"/>
+  <rect x="235" y="250" width="170" height="18" rx="9" fill="#d97706"/>
+</svg>
