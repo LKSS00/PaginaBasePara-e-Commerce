@@ -18,6 +18,13 @@ test('flujo completo: catálogo → carrito → checkout mock', async ({ page })
   await form.getByLabel('Nombre completo').fill('Ada Lovelace');
   await form.getByLabel('Correo electrónico').fill('ada@example.com');
   await form.getByLabel('Dirección de entrega').fill('Calle Falsa 1');
+  await form.getByLabel('Ciudad', { exact: true }).fill('Madrid');
+  await form.getByLabel('Código postal', { exact: true }).fill('28001');
+  await form.getByLabel('País', { exact: true }).fill('España');
+
+  await form.getByRole('button', { name: 'Continuar al pago' }).click();
+  await expect(form.getByRole('group', { name: 'Facturación y pago' })).toBeVisible();
+
   await form.getByLabel('Número de tarjeta').fill('4242424242424242');
   await form.getByLabel('Caducidad (MM/AA)').fill('12/30');
   await form.getByLabel('Código de seguridad').fill('123');
@@ -32,4 +39,19 @@ test('el carrito persiste tras recargar la página', async ({ page }) => {
   await page.getByRole('button', { name: 'Añadir al carrito' }).first().click();
   await page.reload();
   await expect(page.getByRole('button', { name: /Abrir carrito \(1\)/ })).toBeVisible();
+});
+
+test('la validación inline muestra mensajes traducidos y bloquea el avance', async ({ page }) => {
+  await page.goto('/#/checkout');
+  const form = page.locator('form.checkout-form');
+  await form.getByRole('button', { name: 'Continuar al pago' }).click();
+
+  await expect(form.locator('#name-error')).toBeVisible();
+  await expect(form.locator('#name-error')).toHaveText('Este campo es obligatorio.');
+
+  await form.getByLabel('Nombre completo').fill('Ada Lovelace');
+  await form.getByLabel('Correo electrónico').fill('correo-invalido');
+  await form.getByRole('button', { name: 'Continuar al pago' }).click();
+  await expect(form.locator('#email-error')).toHaveText('Introduce un correo electrónico válido.');
+  await expect(form.getByRole('group', { name: 'Facturación y pago' })).toBeHidden();
 });

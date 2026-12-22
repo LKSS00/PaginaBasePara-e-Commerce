@@ -38,3 +38,9 @@ Registro local de issues de trabajo. Cada entrada se cerró con su registro de i
 - Variantes de producto (talla/color) con SKU reales.
 - Cuenta de usuario, favoritos y pedidos.
 - CMS/API real para catálogo y contenidos.
+
+## Incrementos posteriores a v0.1.0
+
+- Iteración 7: selector de mercado en UI, preferencias locales, sync de carrito y licencia MIT.
+- Iteración 8: motion sutil accesible y estado activo de navegación.
+- Iteración 9: checkout en dos pasos, facturación separada, validación inline traducida y borrador local.

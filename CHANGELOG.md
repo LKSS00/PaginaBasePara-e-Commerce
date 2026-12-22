@@ -3,11 +3,19 @@
 Todos los cambios relevantes se documentan aquí siguiendo
 [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y Semantic Versioning.
 
-## [0.1.0] - 2026-12-21
+## [No publicado]
 
 ### Añadido
 
-- Microinteracciones y revelado suave respetando `prefers-reduced-motion` (transform/opacity, 180–260 ms).
+- Selector de mercado en la cabecera con persistencia y recálculo de precios (`Intl`).
+- Sincronización del carrito entre pestañas mediante el evento `storage`.
+- Licencia MIT (`LICENSE`) y ADR-0004.
+- Microinteracciones y revelado suave respetando `prefers-reduced-motion` (transform/opacity, 180–260 ms) y estado activo de navegación.
+- Checkout en dos pasos con dirección de entrega y facturación separadas, validación inline traducida, resumen sticky y borrador local de campos no sensibles.
+
+## [0.1.0] - 2026-12-21
+
+### Añadido
 
 - Estructura base por capas (`app`, `components`, `content`, `core`, `features`, `sections`, `styles`).
 - Configuración central de mercados, idiomas, secciones y feature flags.

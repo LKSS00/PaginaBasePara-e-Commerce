@@ -624,6 +624,78 @@
     display: block;
   }
 
+  .field[data-invalid='true'] input {
+    border-color: oklch(0.55 0.2 25);
+  }
+
+  .field[data-invalid='true'] .field-error {
+    display: block;
+  }
+
+  .field--checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .field--checkbox label {
+    font-weight: 500;
+  }
+
+  .checkout-step,
+  .checkout-subfieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-inline-size: 0;
+  }
+
+  .checkout-step {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .checkout-step legend,
+  .checkout-subfieldset legend {
+    font-weight: 700;
+    padding: 0;
+    margin-block-end: var(--space-sm);
+  }
+
+  .checkout-subfieldset legend {
+    font-size: 1rem;
+  }
+
+  .checkout-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: checkout-step;
+  }
+
+  .checkout-steps li {
+    counter-increment: checkout-step;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .checkout-steps li::before {
+    content: counter(checkout-step) '. ';
+  }
+
+  .checkout-steps li[aria-current='step'] {
+    color: var(--accent);
+  }
+
+  .checkout-main {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+  }
+
   .checkout-status:not(.visually-hidden) {
     color: oklch(0.55 0.2 25);
     font-weight: 600;
@@ -634,6 +706,11 @@
   .checkout-layout {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
+  }
+
+  .checkout-summary {
+    position: sticky;
+    inset-block-start: var(--space-md);
   }
 }
 
