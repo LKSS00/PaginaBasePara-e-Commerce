@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createCartStore } from './cart';
-import { createMockCatalogProvider } from './catalog';
+import { createHttpCatalogProvider, createMockCatalogProvider, isProduct } from './catalog';
 import { resolveMarket, validateConfig } from './config';
 import { domainEvents, EventBus } from './event-bus';
 import { createTranslator, formatPrice, localized } from './i18n';
@@ -145,5 +145,39 @@ describe('section registry', () => {
     expect(registry.render({ type: 'hero', props: {} }).tagName).toBe('SECTION');
     expect(() => registry.register('hero', renderer)).toThrow(/Ya existe/);
     expect(() => registry.render({ type: 'no-existe', props: {} })).toThrow(/no registrada/);
+  });
+});
+
+describe('adaptador HTTP de catálogo', () => {
+  it('valida la forma de los productos y descarta entradas malformadas', async () => {
+    const fetchMock = vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      json: async () => [sample, { id: 'roto' }, null],
+    })) as unknown as typeof fetch;
+    const provider = createHttpCatalogProvider('/data/catalog.json', fetchMock);
+
+    expect(await provider.listProducts()).toEqual([sample]);
+    expect(await provider.getProduct('p1')).toEqual(sample);
+    expect(await provider.getProduct('inexistente')).toBeUndefined();
+    expect(fetchMock).toHaveBeenCalledWith('/data/catalog.json');
+  });
+
+  it('propaga errores HTTP y rejections de red', async () => {
+    const failing = vi.fn(async () => ({ ok: false, status: 503 })) as unknown as typeof fetch;
+    await expect(createHttpCatalogProvider('/api', failing).listProducts()).rejects.toThrow(/503/);
+    const broken = vi.fn(async () => {
+      throw new Error('sin red');
+    }) as unknown as typeof fetch;
+    await expect(createHttpCatalogProvider('/api', broken).listProducts()).rejects.toThrow(
+      'sin red',
+    );
+  });
+
+  it('el JSON de ejemplo del directorio público cumple el contrato', async () => {
+    const { readFile } = await import('node:fs/promises');
+    const raw = JSON.parse(await readFile('public/data/catalog.json', 'utf8')) as unknown;
+    expect(Array.isArray(raw)).toBe(true);
+    expect((raw as unknown[]).every(isProduct)).toBe(true);
   });
 });

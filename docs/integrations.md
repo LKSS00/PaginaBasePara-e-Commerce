@@ -39,6 +39,30 @@ El selector de idioma de la cabecera vuelve a renderizar la página con el nuevo
 Procedimiento: implementar la interfaz, instanciar el adaptador en `src/app/services.ts` y
 añadir un test de contrato. La UI solo conoce los tipos de `core/contracts.ts`.
 
+### Catálogo JSON/API sin tocar la UI
+
+La plantilla incluye `createHttpCatalogProvider(url, fetchImpl?)` en `src/core/catalog.ts`,
+que consume un endpoint JSON que devuelve un array de `Product` y descarta entradas que no
+cumplan la forma mínima (`isProduct`). `getProduct(id)` filtra sobre ese listado.
+
+Ejemplo incluido en `public/data/catalog.json` (activable sin cambiar código):
+
+```bash
+cp .env.example .env
+# descomentar: VITE_CATALOG_URL=/data/catalog.json
+npm run dev
+```
+
+O alternativamente, para un backend propio:
+
+```ts
+// src/app/services.ts
+export const catalogProvider = createHttpCatalogProvider('/api/products');
+```
+
+Si el proveedor rechaza la petición, catálogo y ficha muestran un mensaje accesible
+(`role="alert"`) traducido y liberan el estado de carga, en lugar de quedarse en skeleton.
+
 ### Analítica sin acoplamiento
 
 ```ts

@@ -36,7 +36,6 @@ Registro local de issues de trabajo. Cada entrada se cerró con su registro de i
 
 - Pasarela de pago real y backend de carrito.
 - Cuenta de usuario, favoritos y pedidos.
-- CMS/API real para catálogo y contenidos.
 
 ## Incrementos posteriores a v0.1.0
 
@@ -44,3 +43,4 @@ Registro local de issues de trabajo. Cada entrada se cerró con su registro de i
 - Iteración 8: motion sutil accesible y estado activo de navegación.
 - Iteración 9: checkout en dos pasos, facturación separada, validación inline traducida y borrador local.
 - Iteración 10: facetas por categoría, paginación, galería múltiple y variantes con SKU.
+- Iteración 11: adaptador HTTP de catálogo, JSON de ejemplo y estados de error accesibles.

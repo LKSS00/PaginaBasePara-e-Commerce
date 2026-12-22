@@ -1,0 +1,44 @@
+[
+  {
+    "id": "mochila-urbana",
+    "category": "accesorios",
+    "title": { "es": "Mochila urbana", "en": "City backpack" },
+    "description": {
+      "es": "Compartimentos organizados y material reciclado.",
+      "en": "Organized compartments and recycled fabric."
+    },
+    "priceInMinorUnits": 7900,
+    "image": "./images/producto-1.svg",
+    "imageAlt": { "es": "Mochila urbana de color azul", "en": "Blue city backpack" },
+    "images": [
+      {
+        "src": "./images/producto-1-detalle.svg",
+        "alt": {
+          "es": "Detalle de los compartimentos de la mochila",
+          "en": "Backpack compartments close-up"
+        }
+      }
+    ],
+    "variants": [
+      { "id": "s", "sku": "PBE-MOCH-S", "label": { "es": "Talla S", "en": "Size S" } },
+      {
+        "id": "m",
+        "sku": "PBE-MOCH-M",
+        "label": { "es": "Talla M", "en": "Size M" },
+        "priceInMinorUnits": 8900
+      }
+    ]
+  },
+  {
+    "id": "cuaderno-a5",
+    "category": "papeleria",
+    "title": { "es": "Cuaderno A5", "en": "A5 notebook" },
+    "description": {
+      "es": "Papel reciclado y encuadernación rayada.",
+      "en": "Recycled paper and stitched binding."
+    },
+    "priceInMinorUnits": 1200,
+    "image": "./images/producto-3.svg",
+    "imageAlt": { "es": "Cuaderno A5 sobre una mesa", "en": "A5 notebook on a table" }
+  }
+]

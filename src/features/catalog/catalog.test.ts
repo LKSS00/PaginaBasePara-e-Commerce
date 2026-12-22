@@ -116,6 +116,30 @@ describe('createCatalogPage', () => {
     ).toBe(true);
   });
 
+  it('muestra un error accesible si el proveedor falla', async () => {
+    const section = createCatalogPage({
+      provider: {
+        listProducts: async () => {
+          throw new Error('sin red');
+        },
+        getProduct: async () => undefined,
+      },
+      query: '',
+      sort: 'featured',
+      locale: 'es',
+      market,
+      t,
+      onAdd: vi.fn(),
+    });
+    document.body.append(section);
+    await vi.waitFor(() => {
+      expect(section.querySelector('[role="alert"]')?.textContent).toBe(
+        'No se pudo cargar el catálogo.',
+      );
+    });
+    expect(section.querySelector('.product-grid')?.hasAttribute('aria-busy')).toBe(false);
+  });
+
   it('muestra estado vacío accesible', async () => {
     const section = createCatalogPage({
       provider,

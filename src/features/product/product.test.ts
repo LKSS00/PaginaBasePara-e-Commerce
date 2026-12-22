@@ -107,6 +107,31 @@ describe('createProductPage', () => {
     await expectNoA11yViolations(page.parentElement!);
   });
 
+  it('muestra un error accesible si el proveedor falla', async () => {
+    const broken: CatalogProvider = {
+      listProducts: async () => {
+        throw new Error('sin red');
+      },
+      getProduct: async () => {
+        throw new Error('sin red');
+      },
+    };
+    const page = createProductPage({
+      provider: broken,
+      id: 'mochila-urbana',
+      locale: 'es',
+      market,
+      t,
+      onAdd: vi.fn(),
+    });
+    document.body.append(page);
+    await vi.waitFor(() => {
+      expect(page.querySelector('[role="alert"]')?.textContent).toBe(
+        'No se pudo cargar el producto.',
+      );
+    });
+  });
+
   it('es accesible y muestra productos relacionados', async () => {
     const page = mount('mochila-urbana');
     await vi.waitFor(() => {
