@@ -7,6 +7,8 @@ Todos los cambios relevantes se documentan aquí siguiendo
 
 ### Añadido
 
+- Microinteracciones y revelado suave respetando `prefers-reduced-motion` (transform/opacity, 180–260 ms).
+
 - Estructura base por capas (`app`, `components`, `content`, `core`, `features`, `sections`, `styles`).
 - Configuración central de mercados, idiomas, secciones y feature flags.
 - Contratos de catálogo, carrito, pagos y analítica con adaptadores mock.

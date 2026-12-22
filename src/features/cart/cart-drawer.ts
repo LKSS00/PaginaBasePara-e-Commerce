@@ -64,9 +64,18 @@ export function createCartUI(options: CartUIOptions): CartUI {
     if (event.target === dialog) dialog.close();
   });
 
-  function updateButton(): void {
+  let lastCount = cart.items().length;
+
+  function updateButton(bump = false): void {
     const count = cart.items().length;
     button.textContent = `${t('cart.open')}${count ? ` (${count})` : ''}`;
+    if (bump && count !== lastCount) {
+      button.classList.remove('is-bumped');
+      // Reinicia la animación de feedback cuando el contador cambia.
+      void button.offsetWidth;
+      button.classList.add('is-bumped');
+    }
+    lastCount = count;
   }
 
   function render(): void {
@@ -119,12 +128,12 @@ export function createCartUI(options: CartUIOptions): CartUI {
     }
 
     totalLabel.textContent = `${t('cart.total')}: ${formatPrice(cart.total(), market)}`;
-    updateButton();
+    updateButton(false);
   }
 
   unsubscribeChanges?.();
   unsubscribeChanges = cart.onChange(() => {
-    updateButton();
+    updateButton(true);
     if (dialog.open) render();
   });
 

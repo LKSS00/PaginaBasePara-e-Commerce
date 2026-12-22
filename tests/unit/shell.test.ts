@@ -66,6 +66,9 @@ describe('renderPage con rutas', () => {
     expect(root.querySelector('.breadcrumbs [aria-current="page"]')?.textContent).toBe(
       'Finalizar compra',
     );
+    expect(root.querySelector('.site-header nav a[aria-current="page"]')?.textContent).toBe(
+      'Finalizar compra',
+    );
     expect(root.querySelector('main h1')?.textContent).toBe('Finalizar compra');
     expect(root.querySelector('form[role="search"]')).not.toBeNull();
     await expectNoA11yViolations(root);

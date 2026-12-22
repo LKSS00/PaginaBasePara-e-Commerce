@@ -56,10 +56,17 @@
     background: var(--surface);
     padding: var(--space-sm);
     border-radius: var(--radius-md);
+    opacity: 0;
+    transform: translateY(-0.25rem);
+    transition:
+      opacity var(--motion-fast) var(--motion-ease-out),
+      transform var(--motion-fast) var(--motion-ease-out);
   }
 
-  .skip-link:focus {
+  .skip-link:focus-visible {
     inset-block-start: var(--space-md);
+    opacity: 1;
+    transform: translateY(0);
   }
 
   .visually-hidden {

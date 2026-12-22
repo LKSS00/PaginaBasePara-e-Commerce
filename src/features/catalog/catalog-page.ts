@@ -3,6 +3,7 @@ import { catalogHref, productHref, type SortOption } from '../../app/router';
 import { formatPrice, localized, type MessageKey } from '../../core/i18n';
 import type { CatalogProvider, Market, Product } from '../../core/contracts';
 import { filterProducts } from './filter-products';
+import { initReveal } from '../../core/reveal';
 
 interface CatalogPageOptions {
   provider: CatalogProvider;
@@ -23,6 +24,7 @@ export function createCatalogPage(options: CatalogPageOptions): HTMLElement {
 
   const section = document.createElement('section');
   const heading = document.createElement('h1');
+  heading.dataset.reveal = 'true';
   heading.textContent = query ? `${t('catalog.search.results')} «${query}»` : t('catalog.title');
 
   const description = document.createElement('p');
@@ -30,6 +32,7 @@ export function createCatalogPage(options: CatalogPageOptions): HTMLElement {
 
   const toolbar = document.createElement('div');
   toolbar.className = 'catalog-toolbar';
+  toolbar.dataset.reveal = 'true';
   const sortLabel = document.createElement('label');
   sortLabel.htmlFor = 'catalog-sort';
   sortLabel.textContent = t('catalog.sort.label');
@@ -111,6 +114,7 @@ export function createCatalogPage(options: CatalogPageOptions): HTMLElement {
     grid.removeAttribute('aria-hidden');
     grid.inert = false;
     status.textContent = '';
+    initReveal(section);
   });
 
   return section;

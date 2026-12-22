@@ -78,3 +78,12 @@ y las integraciones se suscriben sin introducir dependencias directas entre feat
 
 Estas decisiones provienen de las guías `css`, `css-layout`, `card` y `responsive-design`
 de Modern Web Guidance, consultadas antes de la implementación.
+
+## 6. Motion
+
+- Animaciones breves (150–300 ms) y con propósito: hover/foco, entrada de secciones y
+  transición de apertura de diálogos.
+- Solo se animan `transform` y `opacity` (propiedades compositor-friendly).
+- Easing natural (`cubic-bezier(0.2, 0.8, 0.2, 1)` / ease-out) definido en tokens.
+- `prefers-reduced-motion: reduce` desactiva animaciones/transiciones y mantiene estados visibles.
+- No se anima layout (`width/height/margin`) ni se aplican efectos decorativos continuos.

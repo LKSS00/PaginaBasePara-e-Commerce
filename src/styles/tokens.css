@@ -35,6 +35,12 @@
     --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
     --focus-ring: 2px solid var(--accent);
     --content-max: 72rem;
+
+    /* Movimiento: breve, sutil y desactivable por prefers-reduced-motion. */
+    --motion-fast: 180ms;
+    --motion-base: 260ms;
+    --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --motion-ease-out: cubic-bezier(0, 0, 0.2, 1);
   }
 
   /* Un tema de marca se define sobreescribiendo tokens, no componentes. */

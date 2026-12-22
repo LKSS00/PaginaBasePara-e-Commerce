@@ -3,6 +3,7 @@ import { createProductCard } from '../../components/product-card';
 import { catalogHref } from '../../app/router';
 import { formatPrice, localized, type MessageKey } from '../../core/i18n';
 import type { CatalogProvider, Market, Product } from '../../core/contracts';
+import { initReveal } from '../../core/reveal';
 
 interface ProductPageOptions {
   provider: CatalogProvider;
@@ -96,6 +97,9 @@ export function createProductPage(options: ProductPageOptions): HTMLElement {
     const layout = document.createElement('div');
     layout.className = 'product-layout';
     layout.append(gallery, details, dialog);
+    heading.dataset.reveal = 'true';
+    gallery.dataset.reveal = 'true';
+    details.dataset.reveal = 'true';
     section.append(heading, layout);
 
     void provider.listProducts().then((all) => {
@@ -122,8 +126,10 @@ export function createProductPage(options: ProductPageOptions): HTMLElement {
       }
       const wrapper = document.createElement('section');
       wrapper.className = 'product-related';
+      wrapper.dataset.reveal = 'true';
       wrapper.append(relatedHeading, grid);
       section.append(wrapper);
+      initReveal(section);
     });
   });
 

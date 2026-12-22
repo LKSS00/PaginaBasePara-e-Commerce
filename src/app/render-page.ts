@@ -15,6 +15,7 @@ import { createCartUI } from '../features/cart/cart-drawer';
 import { createCheckoutPage } from '../features/checkout/checkout-page';
 import { cart, catalogProvider, paymentProvider } from './services';
 import { readMarket, readTheme, saveMarket, toggleTheme } from './preferences';
+import { initReveal } from '../core/reveal';
 
 function createPlaceholder(route: Route, t: (key: MessageKey) => string): HTMLElement {
   const section = document.createElement('section');
@@ -82,16 +83,18 @@ export function renderPage(
   const nav = document.createElement('nav');
   nav.setAttribute('aria-label', t('nav.catalog'));
   const navList = document.createElement('ul');
-  const navLinks: Array<[string, string]> = [
-    ['#/', t('nav.home')],
-    ['#/catalogo', t('nav.catalog')],
-    ['#/checkout', t('nav.checkout')],
+  const navLinks: Array<[string, string, Route['name']]> = [
+    ['#/', t('nav.home'), 'home'],
+    ['#/catalogo', t('nav.catalog'), 'catalog'],
+    ['#/checkout', t('nav.checkout'), 'checkout'],
   ];
-  for (const [href, label] of navLinks) {
+  for (const [href, label, name] of navLinks) {
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = href;
     link.textContent = label;
+    const isCurrent = route.name === name || (name === 'catalog' && route.name === 'product');
+    if (isCurrent) link.setAttribute('aria-current', 'page');
     item.append(link);
     navList.append(item);
   }
@@ -207,4 +210,6 @@ export function renderPage(
 
   root.append(skipLink, header, main, footer, cartUI.dialog);
   document.title = `${safeConfig.name} · ${route.name === 'home' ? t('nav.home') : t(`nav.${route.name === 'product' ? 'catalog' : route.name}`)}`;
+
+  initReveal(root);
 }

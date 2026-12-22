@@ -5,6 +5,7 @@ import type { SectionRenderer } from '../core/registry';
 export const renderHero: SectionRenderer = () => {
   const section = document.createElement('section');
   section.className = 'hero';
+  section.dataset.reveal = 'true';
 
   const heading = document.createElement('h1');
   heading.textContent = document.documentElement.dataset.heroTitle ?? '';

@@ -67,6 +67,7 @@ export function createCheckoutPage(options: CheckoutPageOptions): HTMLElement {
 
   const heading = document.createElement('h1');
   heading.textContent = t('checkout.title');
+  heading.dataset.reveal = 'true';
   const description = document.createElement('p');
   description.textContent = t('checkout.description');
   section.append(heading, description);
@@ -187,6 +188,7 @@ export function createCheckoutPage(options: CheckoutPageOptions): HTMLElement {
   });
 
   const layout = document.createElement('div');
+  layout.dataset.reveal = 'true';
   layout.className = 'checkout-layout';
   layout.append(summary, form, status);
   section.append(layout);

@@ -15,6 +15,7 @@ export function renderProductGrid(props: Record<string, unknown>, cart: CartStor
 
   const headingWrapper = document.createElement('div');
   headingWrapper.className = 'section-heading';
+  headingWrapper.dataset.reveal = 'true';
   const heading = document.createElement('h2');
   heading.id = 'catalogo-titulo';
   heading.textContent = document.documentElement.dataset.productsTitle ?? '';
