@@ -387,6 +387,53 @@
     padding: var(--space-xs) var(--space-sm);
   }
 
+  .catalog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm) var(--space-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm) var(--space-md);
+    margin: 0 0 var(--space-md);
+  }
+
+  .catalog-filters legend {
+    font-weight: 700;
+    padding-inline: var(--space-xs);
+  }
+
+  .catalog-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    cursor: pointer;
+  }
+
+  .catalog-filters a {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .catalog-count {
+    color: var(--text-muted);
+    margin-block-end: var(--space-sm);
+  }
+
+  .catalog-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-block-start: var(--space-lg);
+  }
+
+  .catalog-pagination a {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
   .catalog-empty {
     padding-block: var(--space-xl);
     color: var(--text-muted);
@@ -461,6 +508,53 @@
     object-fit: cover;
     border-radius: var(--radius-lg);
     background: var(--surface-subtle);
+  }
+
+  .product-gallery__thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .product-gallery__thumb {
+    padding: 0;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+      border-color var(--motion-fast) var(--motion-ease),
+      transform var(--motion-fast) var(--motion-ease);
+  }
+
+  .product-gallery__thumb[aria-pressed='true'] {
+    border-color: var(--accent);
+  }
+
+  @media (hover: hover) {
+    .product-gallery__thumb:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  .product-details select {
+    font: inherit;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-xs) var(--space-sm);
+    margin-block-start: var(--space-xs);
+  }
+
+  .product-details label {
+    font-weight: 600;
+  }
+
+  .product-details__sku {
+    color: var(--text-muted);
+    font-size: 0.9rem;
   }
 
   .product-details__price {

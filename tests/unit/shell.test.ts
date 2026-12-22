@@ -13,6 +13,15 @@ describe('router', () => {
       name: 'catalog',
       query: 'mochila',
       sort: 'price-asc',
+      categories: [],
+      page: 1,
+    });
+    expect(parseRoute('#/catalogo?cat=accesorios,papeleria&page=2')).toEqual({
+      name: 'catalog',
+      query: '',
+      sort: 'featured',
+      categories: ['accesorios', 'papeleria'],
+      page: 2,
     });
     expect(parseRoute('#/producto/mochila-urbana')).toEqual({
       name: 'product',
@@ -25,6 +34,9 @@ describe('router', () => {
   it('construye enlaces con parámetros codificados', () => {
     expect(catalogHref('mochila azul', 'price-desc')).toBe(
       '#/catalogo?q=mochila+azul&sort=price-desc',
+    );
+    expect(catalogHref('', 'featured', ['papeleria', 'accesorios'], 2)).toBe(
+      '#/catalogo?cat=accesorios%2Cpapeleria&page=2',
     );
     expect(productHref('lampara/a5')).toBe('#/producto/lampara%2Fa5');
   });

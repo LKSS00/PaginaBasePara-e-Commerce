@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Bolsa para portátil">
+  <rect width="640" height="480" fill="#f3e8ff"/>
+  <rect x="165" y="150" width="310" height="230" rx="24" fill="#7c3aed"/>
+  <path d="M250 150 C250 95 390 95 390 150" fill="none" stroke="#5b21b6" stroke-width="18"/>
+  <rect x="205" y="230" width="230" height="90" rx="14" fill="#c4b5fd"/>
+</svg>

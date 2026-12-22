@@ -53,7 +53,13 @@ instanciación, sin alterar la UI.
 `EventBus` publica eventos tipados (`cart:item-added`, `checkout:completed`). La analítica
 y las integraciones se suscriben sin introducir dependencias directas entre features.
 
-### 3.5 Theming
+### 3.5 Contrato de producto extensible
+
+`Product` admite campos opcionales `category`, `images` y `variants` (`ProductVariant` con
+`sku`, etiquetas localizadas y precio opcional). Las features los consumen con degradación
+segura, de modo que un catálogo simple sigue funcionando sin ellos.
+
+### 3.6 Theming
 
 `styles/tokens.css` define tokens en tres niveles (literal, semántico y de UI) con
 `light-dark()` y `color-scheme`. Una nueva marca se aplica sobreescribiendo tokens

@@ -3,6 +3,22 @@
  * de implementaciones concretas (patrón puertos y adaptadores).
  */
 
+/** Vista adicional de un producto en la galería. */
+export interface ProductImage {
+  src: string;
+  alt: Record<string, string>;
+}
+
+/** Variante seleccionable (talla, color, acabado) con SKU y precio opcional. */
+export interface ProductVariant {
+  id: string;
+  sku: string;
+  label: Record<string, string>;
+  /** Si se indica, sustituye al precio base del producto. */
+  priceInMinorUnits?: number;
+  available?: boolean;
+}
+
 /** Producto de catálogo, con textos localizados y precio expresado en cents. */
 export interface Product {
   /** Identificador estable en todas las locales. */
@@ -13,10 +29,16 @@ export interface Product {
   description: Record<string, string>;
   /** Precio en la unidad mínima de la moneda del mercado. */
   priceInMinorUnits: number;
-  /** Ruta de imagen (placeholder en el MVP). */
+  /** Ruta de imagen principal (placeholder en la plantilla). */
   image: string;
   /** Texto alternativo por idioma. */
   imageAlt: Record<string, string>;
+  /** Categoría estable para filtros por facetas. */
+  category?: string;
+  /** Vistas adicionales; la primera entrada de `images` sustituye a `image`. */
+  images?: ProductImage[];
+  /** Variantes con SKU y precio propio opcional. */
+  variants?: ProductVariant[];
 }
 
 /** Línea del carrito con cantidad agregada. */

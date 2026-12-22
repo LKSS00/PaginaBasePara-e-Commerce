@@ -170,6 +170,8 @@ export function renderPage(
         provider: catalogProvider,
         query: route.query,
         sort: route.sort,
+        categories: route.categories,
+        page: route.page,
         locale: safeConfig.defaultLocale,
         market,
         t,

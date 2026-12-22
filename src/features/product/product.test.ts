@@ -40,7 +40,9 @@ describe('createProductPage', () => {
       (button) => button.textContent === 'Añadir al carrito',
     )!;
     add.click();
-    expect(onAdd).toHaveBeenCalledWith(products[0]);
+    expect(onAdd).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'mochila-urbana', priceInMinorUnits: 7900 }),
+    );
   });
 
   it('abre y cierra el diálogo nativo de ampliación', async () => {
@@ -68,6 +70,41 @@ describe('createProductPage', () => {
       expect(page.querySelector('h1')?.textContent).toBe('No encontramos este producto.');
     });
     expect(page.querySelector('a')?.getAttribute('href')).toBe('#/catalogo');
+  });
+
+  it('permite cambiar de vista en la galería y de variante con SKU y precio', async () => {
+    const onAdd = vi.fn();
+    const page = mount('mochila-urbana', onAdd);
+    await vi.waitFor(() => {
+      expect(page.querySelectorAll('.product-gallery__thumb')).toHaveLength(2);
+    });
+    const thumbs = Array.from(page.querySelectorAll<HTMLButtonElement>('.product-gallery__thumb'));
+    thumbs[1]!.click();
+    expect(thumbs[1]!.getAttribute('aria-pressed')).toBe('true');
+    expect(page.querySelector<HTMLImageElement>('.product-gallery__main')?.src).toContain(
+      'producto-1-detalle.svg',
+    );
+
+    const select = page.querySelector<HTMLSelectElement>('#product-variant')!;
+    expect(select.options).toHaveLength(3);
+    expect(page.querySelector('.product-details__sku')?.textContent).toBe('Referencia: PBE-MOCH-S');
+    select.value = 'm';
+    select.dispatchEvent(new Event('change'));
+    expect(page.querySelector('.product-details__price')?.textContent).toContain('89');
+    expect(page.querySelector('.product-details__sku')?.textContent).toBe('Referencia: PBE-MOCH-M');
+
+    const add = Array.from(page.querySelectorAll('button')).find(
+      (button) => button.textContent === 'Añadir al carrito',
+    )!;
+    add.click();
+    expect(onAdd).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: 'mochila-urbana',
+        priceInMinorUnits: 8900,
+        title: expect.objectContaining({ es: expect.stringContaining('Talla M') }),
+      }),
+    );
+    await expectNoA11yViolations(page.parentElement!);
   });
 
   it('es accesible y muestra productos relacionados', async () => {
