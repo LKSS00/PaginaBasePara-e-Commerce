@@ -93,3 +93,6 @@ de Modern Web Guidance, consultadas antes de la implementación.
 - Easing natural (`cubic-bezier(0.2, 0.8, 0.2, 1)` / ease-out) definido en tokens.
 - `prefers-reduced-motion: reduce` desactiva animaciones/transiciones y mantiene estados visibles.
 - No se anima layout (`width/height/margin`) ni se aplican efectos decorativos continuos.
+- El cambio de tema usa View Transitions API (`toggleThemeAnimated`): fundido de snapshots por
+  `opacity` (`--motion-base`), sin transiciones de color ni salto brusco, y con degradación
+  instantánea si el navegador no la soporta o hay `prefers-reduced-motion: reduce`.

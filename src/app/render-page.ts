@@ -14,7 +14,7 @@ import { createProductPage } from '../features/product/product-page';
 import { createCartUI } from '../features/cart/cart-drawer';
 import { createCheckoutPage } from '../features/checkout/checkout-page';
 import { cart, catalogProvider, paymentProvider } from './services';
-import { readMarket, readTheme, saveMarket, toggleTheme } from './preferences';
+import { readMarket, readTheme, saveMarket, toggleThemeAnimated } from './preferences';
 import { initReveal } from '../core/reveal';
 
 function createPlaceholder(route: Route, t: (key: MessageKey) => string): HTMLElement {
@@ -111,7 +111,7 @@ export function renderPage(
   const themeToggle = createButton({
     label: t('nav.theme'),
     variant: 'secondary',
-    onClick: toggleTheme,
+    onClick: toggleThemeAnimated,
   });
 
   const cartUI = createCartUI({ cart, market, locale: safeConfig.defaultLocale, t });

@@ -48,6 +48,7 @@ comportamiento y axe.
 5. Persistencia del carrito tras recarga.
 6. Facetas por categoría y paginación compartible.
 7. Galería múltiple y variantes con SKU/precio.
+8. Layout responsivo sin desbordamiento, etiquetas de checkout y transición de tema.
 
 Playwright inicia el servidor de preview sobre el build de producción.
 
@@ -71,6 +72,6 @@ npm run typecheck
 
 ## 6. Estado actual
 
-- 58 pruebas no-e2e en 10 archivos (todas verdes).
-- 10 pruebas e2e del flujo crítico (verdes).
+- 60 pruebas no-e2e en 10 archivos (todas verdes).
+- 13 pruebas e2e del flujo crítico y layout (verdes).
 - Verificación axe integrada en componentes, features y composición de página.

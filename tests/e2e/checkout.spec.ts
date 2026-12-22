@@ -17,7 +17,7 @@ test('flujo completo: catálogo → carrito → checkout mock', async ({ page })
   const form = page.locator('form.checkout-form');
   await form.getByLabel('Nombre completo').fill('Ada Lovelace');
   await form.getByLabel('Correo electrónico').fill('ada@example.com');
-  await form.getByLabel('Dirección de entrega').fill('Calle Falsa 1');
+  await form.getByLabel('Calle y número', { exact: true }).fill('Calle Falsa 1');
   await form.getByLabel('Ciudad', { exact: true }).fill('Madrid');
   await form.getByLabel('Código postal', { exact: true }).fill('28001');
   await form.getByLabel('País', { exact: true }).fill('España');
@@ -54,4 +54,17 @@ test('la validación inline muestra mensajes traducidos y bloquea el avance', as
   await form.getByRole('button', { name: 'Continuar al pago' }).click();
   await expect(form.locator('#email-error')).toHaveText('Introduce un correo electrónico válido.');
   await expect(form.getByRole('group', { name: 'Facturación y pago' })).toBeHidden();
+});
+
+test('los subgrupos de checkout no repiten el título en el primer campo', async ({ page }) => {
+  await page.goto('/#/checkout');
+  const duplicates = await page.evaluate(() =>
+    Array.from(document.querySelectorAll('fieldset.checkout-subfieldset'))
+      .map((fieldset) => ({
+        legend: fieldset.querySelector('legend')?.textContent,
+        firstLabel: fieldset.querySelector('.field label')?.textContent,
+      }))
+      .filter(({ legend, firstLabel }) => legend === firstLabel),
+  );
+  expect(duplicates).toEqual([]);
 });

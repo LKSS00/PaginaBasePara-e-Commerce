@@ -16,6 +16,17 @@ Todos los cambios relevantes se documentan aquí siguiendo
 - Adaptador `createHttpCatalogProvider` activable con `VITE_CATALOG_URL`, ejemplo `public/data/catalog.json` y estados de error accesibles.
 - Workflow de despliegue a GitHub Pages y guía `docs/deploy.md`.
 
+### Corregido
+
+- Etiquetas repetidas de dirección en el checkout y texto del primer campo de facturación.
+- Tarjetas del catálogo estables al filtrar, sin imagen comprimida.
+- `box-sizing: border-box` y cabecera flexible: sin desbordamiento horizontal, pestañas más cómodas y búsqueda sin recorte.
+
+### Cambiado
+
+- Ancho máximo de contenido ampliado a `92rem` con padding lateral fluido.
+- Cambio de tema con fundido suave mediante View Transitions API, respetando `prefers-reduced-motion`.
+
 ## [0.1.0] - 2026-12-21
 
 ### Añadido

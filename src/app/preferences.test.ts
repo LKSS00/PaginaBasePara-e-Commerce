@@ -1,9 +1,10 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-import { readMarket, readTheme, saveMarket, toggleTheme } from './preferences';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { readMarket, readTheme, saveMarket, toggleTheme, toggleThemeAnimated } from './preferences';
 
 beforeEach(() => {
   localStorage.clear();
   delete document.documentElement.dataset.theme;
+  vi.unstubAllGlobals();
 });
 
 describe('preferencias locales', () => {
@@ -20,5 +21,37 @@ describe('preferencias locales', () => {
     expect(readMarket()).toBeNull();
     saveMarket('mx-MX');
     expect(readMarket()).toBe('mx-MX');
+  });
+
+  it('alterna el tema con View Transitions cuando está disponible', () => {
+    const startViewTransition = vi.fn((update: () => void) => {
+      update();
+      return { finished: Promise.resolve() };
+    });
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    Object.defineProperty(document, 'startViewTransition', {
+      configurable: true,
+      value: startViewTransition,
+    });
+
+    expect(toggleThemeAnimated()).toBe('dark');
+    expect(startViewTransition).toHaveBeenCalledOnce();
+    expect(document.documentElement.dataset.theme).toBe('dark');
+  });
+
+  it('omite la animación con prefers-reduced-motion', () => {
+    const startViewTransition = vi.fn((update: () => void) => {
+      update();
+      return { finished: Promise.resolve() };
+    });
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    Object.defineProperty(document, 'startViewTransition', {
+      configurable: true,
+      value: startViewTransition,
+    });
+
+    expect(toggleThemeAnimated()).toBe('dark');
+    expect(startViewTransition).not.toHaveBeenCalled();
+    expect(document.documentElement.dataset.theme).toBe('dark');
   });
 });

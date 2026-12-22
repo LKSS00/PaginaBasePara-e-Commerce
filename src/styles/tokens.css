@@ -34,7 +34,7 @@
     --shadow-md: 0 6px 20px oklch(0 0 0 / 0.08);
     --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
     --focus-ring: 2px solid var(--accent);
-    --content-max: 72rem;
+    --content-max: 92rem;
 
     /* Movimiento: breve, sutil y desactivable por prefers-reduced-motion. */
     --motion-fast: 180ms;
