@@ -34,7 +34,7 @@ Registro local de issues de trabajo. Cada entrada se cerró con su registro de i
 
 ## Segunda fase (no incluida en el MVP)
 
-- Selector de mercado en la interfaz (el motor ya formatea por mercado).
 - Pasarela de pago real y backend de carrito.
-- Sincronización de carrito entre pestañas (`storage` event).
 - Variantes de producto (talla/color) con SKU reales.
+- Cuenta de usuario, favoritos y pedidos.
+- CMS/API real para catálogo y contenidos.

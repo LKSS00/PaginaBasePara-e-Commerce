@@ -69,6 +69,6 @@ npm run typecheck
 
 ## 6. Estado actual
 
-- 40 pruebas no-e2e en 9 archivos (todas verdes).
-- 5 pruebas e2e del flujo crítico (verdes).
+- 44 pruebas no-e2e en 10 archivos (todas verdes).
+- 7 pruebas e2e del flujo crítico (verdes).
 - Verificación axe integrada en componentes, features y composición de página.

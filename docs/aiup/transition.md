@@ -40,7 +40,7 @@
 - `localStorage` no se sincroniza entre pestañas.
 - Selector de mercado en UI pendiente (formato ya soportado).
 - Sin variantes de producto ni SKU.
-- Sin licencia explícita: requiere decisión registrada en ADR.
+- Sin sincronización entre pestañas para preferencias de tema/idioma (el carrito sí).
 
 ## 5. Publicación
 

@@ -83,6 +83,27 @@ describe('renderPage con rutas', () => {
     );
   });
 
+  it('permite seleccionar mercado y reformatea los precios', () => {
+    const root = document.createElement('div');
+    document.body.append(root);
+    localStorage.removeItem('pbe-market');
+    delete document.documentElement.dataset.market;
+    renderPage(root, siteConfig, { name: 'home' });
+
+    const before = root.querySelector('.product-card__price')?.textContent ?? '';
+    const select = Array.from(root.querySelectorAll('select')).find(
+      (item) => item.getAttribute('aria-label') === 'Mercado / Market',
+    )!;
+    select.value = 'mx-MX';
+    select.dispatchEvent(new Event('change'));
+
+    expect(document.documentElement.dataset.market).toBe('mx-MX');
+    expect(localStorage.getItem('pbe-market')).toBe('mx-MX');
+    const after = root.querySelector('.product-card__price')?.textContent ?? '';
+    expect(after).not.toBe(before);
+    expect(after).toContain('$');
+  });
+
   it('persiste el tema al alternarlo', () => {
     const root = document.createElement('div');
     document.body.append(root);

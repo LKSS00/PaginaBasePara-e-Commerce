@@ -21,6 +21,6 @@ export const siteConfig = validateConfig({
   ],
   features: {
     cart: true,
-    checkout: false,
+    checkout: true,
   },
 } satisfies SiteConfig);

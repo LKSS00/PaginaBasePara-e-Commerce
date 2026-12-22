@@ -14,27 +14,7 @@ import { createProductPage } from '../features/product/product-page';
 import { createCartUI } from '../features/cart/cart-drawer';
 import { createCheckoutPage } from '../features/checkout/checkout-page';
 import { cart, catalogProvider, paymentProvider } from './services';
-
-const THEME_KEY = 'pbe-theme';
-
-function readStoredTheme(): void {
-  try {
-    const stored = localStorage.getItem(THEME_KEY);
-    if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
-  } catch {
-    // Almacenamiento no disponible: se mantiene el tema del sistema.
-  }
-}
-
-function toggleTheme(): void {
-  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  try {
-    localStorage.setItem(THEME_KEY, next);
-  } catch {
-    // Persistencia opcional.
-  }
-}
+import { readMarket, readTheme, saveMarket, toggleTheme } from './preferences';
 
 function createPlaceholder(route: Route, t: (key: MessageKey) => string): HTMLElement {
   const section = document.createElement('section');
@@ -55,9 +35,10 @@ export function renderPage(
 ): void {
   const safeConfig = validateConfig(config);
   const t = createTranslator(safeConfig.defaultLocale);
-  const market = resolveMarket(safeConfig, null);
+  const market = resolveMarket(safeConfig, readMarket());
 
-  readStoredTheme();
+  const storedTheme = readTheme();
+  if (storedTheme) document.documentElement.dataset.theme = storedTheme;
   document.documentElement.lang = safeConfig.defaultLocale;
   document.documentElement.dir =
     safeConfig.locales.find((l) => l.code === safeConfig.defaultLocale)?.dir ?? 'ltr';
@@ -146,7 +127,21 @@ export function renderPage(
     renderPage(root, { ...safeConfig, defaultLocale: localeSelect.value }, route);
   });
 
-  controls.append(search, cartButton, themeToggle, localeSelect);
+  const marketSelect = document.createElement('select');
+  marketSelect.setAttribute('aria-label', 'Mercado / Market');
+  for (const item of safeConfig.markets) {
+    const option = document.createElement('option');
+    option.value = item.code;
+    option.textContent = `${item.code} · ${item.currency}`;
+    option.selected = item.code === market.code;
+    marketSelect.append(option);
+  }
+  marketSelect.addEventListener('change', () => {
+    saveMarket(marketSelect.value);
+    renderPage(root, safeConfig, route);
+  });
+
+  controls.append(search, cartButton, themeToggle, localeSelect, marketSelect);
   headerInner.append(brand, tagline, nav, controls);
   header.append(headerInner);
 

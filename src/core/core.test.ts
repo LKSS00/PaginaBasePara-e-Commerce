@@ -90,6 +90,25 @@ describe('catálogo y carrito', () => {
     expect(second.items()).toEqual([]);
   });
 
+  it('sincroniza el carrito entre pestañas mediante el evento storage', () => {
+    const first = createCartStore();
+    const second = createCartStore();
+    const listener = vi.fn();
+    const off = second.onChange(listener);
+
+    first.add(sample);
+    window.dispatchEvent(
+      new StorageEvent('storage', {
+        key: 'pbe-cart',
+        newValue: localStorage.getItem('pbe-cart'),
+      }),
+    );
+
+    expect(second.total()).toBe(1500);
+    expect(listener).toHaveBeenCalledOnce();
+    off();
+  });
+
   it('notifica a los suscriptores y permite darse de baja', () => {
     const cart = createCartStore();
     const listener = vi.fn();

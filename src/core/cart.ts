@@ -5,10 +5,9 @@ const STORAGE_KEY = 'pbe-cart';
 
 type StoredLine = { product: Product; quantity: number };
 
-function readStoredLines(): StoredLine[] {
+function parseLines(raw: string | null): StoredLine[] {
+  if (!raw) return [];
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
     return parsed.filter(
@@ -24,9 +23,18 @@ function readStoredLines(): StoredLine[] {
   }
 }
 
+function readStoredLines(): StoredLine[] {
+  try {
+    return parseLines(localStorage.getItem(STORAGE_KEY));
+  } catch {
+    return [];
+  }
+}
+
 /**
- * Carrito persistente en localStorage con líneas agrupadas. Es un adaptador local que
- * cumple `CartStore`; un backend puede sustituirlo sin tocar la UI.
+ * Carrito persistente en localStorage con líneas agrupadas y sincronización entre
+ * pestañas. Es un adaptador local que cumple `CartStore`; un backend puede sustituirlo
+ * sin tocar la UI.
  */
 export function createCartStore(): CartStore {
   const lines: CartLine[] = readStoredLines();
@@ -48,10 +56,18 @@ export function createCartStore(): CartStore {
     }
   }
 
-  function notify(): void {
-    persist();
+  function notifyOptions(persistChanges: boolean): void {
+    if (persistChanges) persist();
     domainEvents.emit('cart:changed', { count: count(), total: total() });
     for (const listener of listeners) listener();
+  }
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('storage', (event) => {
+      if (event.key !== STORAGE_KEY) return;
+      lines.splice(0, lines.length, ...parseLines(event.newValue));
+      notifyOptions(false);
+    });
   }
 
   return {
@@ -60,12 +76,12 @@ export function createCartStore(): CartStore {
       if (existing) existing.quantity += 1;
       else lines.push({ product, quantity: 1 });
       domainEvents.emit('cart:item-added', { productId: product.id });
-      notify();
+      notifyOptions(true);
     },
     remove(productId) {
       const index = lines.findIndex((line) => line.product.id === productId);
       if (index >= 0) lines.splice(index, 1);
-      notify();
+      notifyOptions(true);
     },
     setQuantity(productId, quantity) {
       const line = lines.find((item) => item.product.id === productId);
@@ -75,11 +91,11 @@ export function createCartStore(): CartStore {
         return;
       }
       line.quantity = Math.floor(quantity);
-      notify();
+      notifyOptions(true);
     },
     clear() {
       lines.length = 0;
-      notify();
+      notifyOptions(true);
     },
     items() {
       return lines.flatMap((line) => Array.from({ length: line.quantity }, () => line.product));

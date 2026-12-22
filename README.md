@@ -21,7 +21,7 @@ accesibilidad y rendimiento por defecto.
 - Checkout mock con autofill, validación nativa, eventos de dominio y confirmación.
 - Configuración central de mercados, idiomas, secciones y feature flags.
 - Contratos de catálogo, carrito, pagos y analítica con adaptadores de ejemplo.
-- Cambio de tema claro/oscuro persistente y selector de idioma funcional.
+- Cambio de tema claro/oscuro persistente, selector de idioma y selector de mercado.
 - Pruebas unitarias, de componentes, de integración y end-to-end.
 - Documentación técnica formal y registro de decisiones (ADR).
 
@@ -81,4 +81,4 @@ El principio rector es: **registrar o implementar un adaptador, nunca editar el 
 
 ## Licencia
 
-Pendiente de definir. No se distribuye bajo licencia explícita hasta nueva decisión registrada en ADR.
+MIT. Ver [LICENSE](LICENSE).

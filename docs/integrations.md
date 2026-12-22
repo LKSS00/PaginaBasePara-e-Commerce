@@ -25,8 +25,7 @@ El selector de idioma de la cabecera vuelve a renderizar la página con el nuevo
 
 1. Añadir una entrada a `siteConfig.markets` con `code`, `currency` y `locale`.
 2. `formatPrice()` usa `Intl.NumberFormat` con esos valores; no se requieren cambios en UI.
-3. Para permitir selección en interfaz, añadir un control que actualice
-   `document.documentElement.dataset.market` y vuelva a renderizar.
+3. La cabecera ya incluye un selector de mercado que persiste la elección y recalcula precios.
 
 ## 4. Sustituir un proveedor
 
