@@ -3,6 +3,10 @@
 - Fecha: 2026-12-21
 - Estado: lista para gate humano y publicación
 
+> Registro histórico del release `v0.1.0` (commit `1aad802`). Los incrementos posteriores
+> (iteraciones 7–12) se documentan en `docs/aiup/iteracion-*.md` y resuelven parte de la
+> deuda indicada en la sección 4.
+
 ## 1. Auditoría de calidad
 
 | Comprobación           | Resultado                                           |
@@ -40,7 +44,7 @@
 - `localStorage` no se sincroniza entre pestañas.
 - Selector de mercado en UI pendiente (formato ya soportado).
 - Sin variantes de producto ni SKU.
-- Sin sincronización entre pestañas para preferencias de tema/idioma (el carrito sí).
+- Sin sincronización entre pestañas para preferencias de tema/idioma (el carrito sí en v0.1.0).
 
 ## 5. Publicación
 
