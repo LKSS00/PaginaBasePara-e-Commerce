@@ -14,6 +14,7 @@ Todos los cambios relevantes se documentan aquí siguiendo
 - Checkout en dos pasos con dirección de entrega y facturación separadas, validación inline traducida, resumen sticky y borrador local de campos no sensibles.
 - Catálogo con facetas por categoría, paginación compartible en la URL, galería múltiple y variantes con SKU y precio propio.
 - Adaptador `createHttpCatalogProvider` activable con `VITE_CATALOG_URL`, ejemplo `public/data/catalog.json` y estados de error accesibles.
+- Workflow de despliegue a GitHub Pages y guía `docs/deploy.md`.
 
 ## [0.1.0] - 2026-12-21
 

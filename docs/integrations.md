@@ -49,7 +49,7 @@ Ejemplo incluido en `public/data/catalog.json` (activable sin cambiar código):
 
 ```bash
 cp .env.example .env
-# descomentar: VITE_CATALOG_URL=/data/catalog.json
+# descomentar: VITE_CATALOG_URL=./data/catalog.json
 npm run dev
 ```
 

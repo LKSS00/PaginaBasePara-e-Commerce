@@ -44,3 +44,4 @@ Registro local de issues de trabajo. Cada entrada se cerró con su registro de i
 - Iteración 9: checkout en dos pasos, facturación separada, validación inline traducida y borrador local.
 - Iteración 10: facetas por categoría, paginación, galería múltiple y variantes con SKU.
 - Iteración 11: adaptador HTTP de catálogo, JSON de ejemplo y estados de error accesibles.
+- Iteración 12: workflow de GitHub Pages y guía de despliegue.

@@ -76,6 +76,7 @@ El principio rector es: **registrar o implementar un adaptador, nunca editar el 
 - [Componentes](docs/components/)
 - [Registro AIUP](docs/aiup/)
 - [Decisiones arquitectónicas](docs/adr/)
+- [Despliegue](docs/deploy.md)
 - [Contribución](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 
